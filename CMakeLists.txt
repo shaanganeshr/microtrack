@@ -13,3 +13,8 @@ if(MSVC)
 else()
     target_compile_options(microtrack PRIVATE -Wall -Wextra -Wpedantic)
 endif()
+
+enable_testing()
+add_executable(test_kalman tests/test_kalman.cpp)
+target_link_libraries(test_kalman PRIVATE microtrack)
+add_test(NAME KalmanLinearTest COMMAND test_kalman)
