@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_library(microtrack src/kalman_filter.cpp)
+add_library(microtrack src/kalman_filter.cpp src/track.cpp)
 target_include_directories(microtrack PUBLIC include)
 
 if(MSVC)
