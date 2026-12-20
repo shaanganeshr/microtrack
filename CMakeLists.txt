@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_library(microtrack src/kalman_filter.cpp src/track.cpp)
+add_library(microtrack src/kalman_filter.cpp src/track.cpp src/hungarian.cpp)
 target_include_directories(microtrack PUBLIC include)
 
 if(MSVC)
@@ -18,3 +18,7 @@ enable_testing()
 add_executable(test_kalman tests/test_kalman.cpp)
 target_link_libraries(test_kalman PRIVATE microtrack)
 add_test(NAME KalmanLinearTest COMMAND test_kalman)
+
+add_executable(test_hungarian tests/test_hungarian.cpp)
+target_link_libraries(test_hungarian PRIVATE microtrack)
+add_test(NAME HungarianTest COMMAND test_hungarian)
