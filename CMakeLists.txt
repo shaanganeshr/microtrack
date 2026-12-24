@@ -35,3 +35,17 @@ if(MICROTRACK_BUILD_BENCHMARKS)
     target_link_libraries(benchmark_tracker PRIVATE microtrack ${OpenCV_LIBS})
     target_include_directories(benchmark_tracker PRIVATE ${OpenCV_INCLUDE_DIRS})
 endif()
+
+option(MICROTRACK_BUILD_PYTHON "Build python bindings with pybind11" OFF)
+if(MICROTRACK_BUILD_PYTHON)
+    include(FetchContent)
+    FetchContent_Declare(
+        pybind11
+        GIT_REPOSITORY https://github.com/pybind/pybind11.git
+        GIT_TAG v3.1.0
+    )
+    FetchContent_MakeAvailable(pybind11)
+
+    pybind11_add_module(microtrack_py python/bindings.cpp)
+    target_link_libraries(microtrack_py PRIVATE microtrack)
+endif()
