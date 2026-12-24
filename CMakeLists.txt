@@ -26,3 +26,12 @@ add_test(NAME HungarianTest COMMAND test_hungarian)
 add_executable(test_tracker tests/test_tracker.cpp)
 target_link_libraries(test_tracker PRIVATE microtrack)
 add_test(NAME TrackerTest COMMAND test_tracker)
+
+option(MICROTRACK_BUILD_BENCHMARKS "Build benchmarks against OpenCV" OFF)
+
+if(MICROTRACK_BUILD_BENCHMARKS)
+    find_package(OpenCV REQUIRED COMPONENTS core video)
+    add_executable(benchmark_tracker benchmarks/benchmark_tracker.cpp)
+    target_link_libraries(benchmark_tracker PRIVATE microtrack ${OpenCV_LIBS})
+    target_include_directories(benchmark_tracker PRIVATE ${OpenCV_INCLUDE_DIRS})
+endif()
